@@ -1,0 +1,21 @@
+configuration:
+  BL_API_ENDPOINT:
+    name: API endpoint
+    description: URL of the BookLogr API as reachable from your browser (trailing slash).
+  BL_ALLOW_REGISTRATION:
+    name: Show register button
+  BL_SINGLE_USER_MODE:
+    name: Single user mode
+    description: Must match SINGLE_USER_MODE in BookLogr API.
+  BL_DEMO_MODE:
+    name: Demo mode
+  BL_GOOGLE_ID:
+    name: Google client ID
+    description: Leave empty to disable Google login.
+  BL_OIDC_AUTHORITY:
+    name: OIDC authority
+    description: Base URL of the OIDC provider. Empty hides the OIDC button.
+  BL_OIDC_CLIENT_ID:
+    name: OIDC client ID
+network:
+  80/tcp: BookLogr Web UI

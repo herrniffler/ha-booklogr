@@ -1,0 +1,32 @@
+name: "BookLogr Web"
+version: "latest"
+slug: "booklogr_web"
+description: "BookLogr web interface. Needs the 'BookLogr API' add-on."
+url: "https://github.com/Mozzo1000/booklogr"
+arch:
+  - amd64
+  - aarch64
+init: false
+boot: auto
+legacy: true
+image: "mozzo/booklogr-web"
+ports:
+  80/tcp: 5150
+webui: "http://[HOST]:[PORT:80]"
+options:
+  BL_API_ENDPOINT: "http://172.16.2.1:5000/"
+  BL_ALLOW_REGISTRATION: "true"
+  BL_SINGLE_USER_MODE: "false"
+  BL_DEMO_MODE: "false"
+  BL_GOOGLE_ID: ""
+  BL_OIDC_AUTHORITY: ""
+  BL_OIDC_CLIENT_ID: ""
+schema:
+  BL_API_ENDPOINT: url
+  BL_ALLOW_REGISTRATION: str
+  BL_SINGLE_USER_MODE: str
+  BL_DEMO_MODE: str
+  BL_GOOGLE_ID: str?
+  BL_OIDC_AUTHORITY: str?
+  BL_OIDC_CLIENT_ID: str?
+stage: experimental

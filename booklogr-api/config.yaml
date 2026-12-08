@@ -1,0 +1,36 @@
+name: "BookLogr API"
+version: "latest"
+slug: "booklogr_api"
+description: "BookLogr backend (API). Install together with 'BookLogr Web'."
+url: "https://github.com/Mozzo1000/booklogr"
+arch:
+  - amd64
+  - aarch64
+init: false
+boot: auto
+legacy: true
+image: "mozzo/booklogr"
+ports:
+  5000/tcp: 5000
+options:
+  DATABASE_URL: "sqlite:////data/books.db"
+  AUTH_SECRET_KEY: ""
+  AUTH_ALLOW_REGISTRATION: "True"
+  SINGLE_USER_MODE: "false"
+  OIDC_CLIENT_ID: ""
+  OIDC_CLIENT_SECRET: ""
+  OIDC_REDIRECT_URI: ""
+  OIDC_DISCOVERY_URL: ""
+  TZ: "Europe/Berlin"
+schema:
+  DATABASE_URL: str
+  AUTH_SECRET_KEY: password
+  AUTH_ALLOW_REGISTRATION: str
+  SINGLE_USER_MODE: str
+  OIDC_CLIENT_ID: str?
+  OIDC_CLIENT_SECRET: password?
+  OIDC_REDIRECT_URI: str?
+  OIDC_DISCOVERY_URL: str?
+  TZ: str
+backup: hot
+stage: experimental

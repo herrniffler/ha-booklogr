@@ -1,0 +1,27 @@
+configuration:
+  DATABASE_URL:
+    name: Database URL
+    description: SQLAlchemy URL. Keep /data/ so the database survives updates and is included in backups.
+  AUTH_SECRET_KEY:
+    name: Auth secret key
+    description: Long random string (e.g. openssl rand -hex 32). Required unless single user mode is on.
+  AUTH_ALLOW_REGISTRATION:
+    name: Allow registration
+    description: True/False. Set to False after creating your account.
+  SINGLE_USER_MODE:
+    name: Single user mode
+    description: true disables all authentication. Must match BL_SINGLE_USER_MODE in BookLogr Web.
+  OIDC_CLIENT_ID:
+    name: OIDC client ID
+  OIDC_CLIENT_SECRET:
+    name: OIDC client secret
+  OIDC_REDIRECT_URI:
+    name: OIDC redirect URI
+    description: http(s)://<web-address>/callback
+  OIDC_DISCOVERY_URL:
+    name: OIDC discovery URL
+    description: Ends with /.well-known/openid-configuration
+  TZ:
+    name: Timezone
+network:
+  5000/tcp: BookLogr API
